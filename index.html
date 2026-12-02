@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aplikasi Status Gizi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <h1>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 21c-5 0-8-3.4-8-7.5C4 9.6 6.6 8 9 8c1.2 0 2.2.5 3 1 .8-.5 1.8-1 3-1 2.4 0 5 1.6 5 5.5 0 4.1-3 7.5-8 7.5z"/>
+      <path d="M12 9c0-2.5 1-4.5 3-6"/>
+    </svg>
+    Aplikasi Status Gizi
+  </h1>
+
+  <form id="form" novalidate autocomplete="off">
+    <div class="field">
+      <label for="nama">Nama Anak</label>
+      <input id="nama" type="text" placeholder="Contoh: Budi" maxlength="60">
+    </div>
+    <div class="field">
+      <label for="umur">Umur (tahun)</label>
+      <input id="umur" type="number" inputmode="decimal" step="any" placeholder="Contoh: 5">
+    </div>
+    <div class="field">
+      <label for="jk">Jenis Kelamin</label>
+      <select id="jk">
+        <option value="L">Laki-laki</option>
+        <option value="P">Perempuan</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="bb">Berat Badan (kg)</label>
+      <input id="bb" type="number" inputmode="decimal" step="any" placeholder="Contoh: 15">
+    </div>
+    <div class="field">
+      <label for="tb">Tinggi Badan (cm)</label>
+      <input id="tb" type="number" inputmode="decimal" step="any" placeholder="Contoh: 105">
+    </div>
+    <button class="btn-main" type="submit">Simpan &amp; Hitung Otomatis</button>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+
+  <div id="hasil" class="result" role="status" aria-live="polite" hidden></div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nama</th>
+          <th scope="col">Umur</th>
+          <th scope="col">BB/TB</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="aksi"><span class="sr" style="position:absolute;left:-9999px">Hapus</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="tools"><button id="hapusSemua" class="link-btn" type="button" hidden>Hapus semua data</button></div>
+
+  <p class="foot">Bisa dipakai offline &amp; dicetak</p>
+  <p class="note">Hasil adalah skrining awal dari IMT menurut umur dan jenis kelamin (perkiraan acuan WHO untuk usia 1&ndash;18 tahun), bukan diagnosis. Data tersimpan hanya di perangkat ini. Untuk keputusan gizi anak, konsultasikan ke posyandu, puskesmas atau dokter.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
